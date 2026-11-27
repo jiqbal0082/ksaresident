@@ -213,6 +213,7 @@ html[lang="ur"] .share a,html[lang="ur"] .share button{font-family:"IBM Plex San
 .pside .box{padding:16px 18px;gap:8px}.pside h2{font-size:1.05rem}
 .cat{display:grid;gap:12px;scroll-margin-top:72px}.cat+.cat{margin-top:16px}
 .cat h2 small{font:500 .78rem/1 var(--mono);color:var(--muted);margin-inline-start:2px}
+html[lang="ur"] .cat h2 small{font:500 .82rem/1.6 var(--urdu);letter-spacing:0}
 .cards{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
 .cards a{display:grid;gap:6px;align-content:start;height:100%;padding:16px 18px;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);background:var(--surface);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
 .cards a:hover{border-color:var(--accent);transform:translateY(-1px)}
