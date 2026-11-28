@@ -3201,7 +3201,7 @@ html[lang="ur"] .city b { font-family: var(--urdu); line-height: 1.9; }
         </article>`).join("")}</div></section>`).join("");
     $("cities").innerHTML = ["makkah", "madinah"].map(city => {
       const list = PLACES.map((_, i) => placeIn(i)).filter(p => p.city === city);
-      return `<button type="button" class="city" data-city="${city}"><span class="ib">${ico("hajj")}</span><b>${P[city]}</b><small>${list.slice(0, 4).map(p => esc(p.name.split(" (")[0])).join(" · ")}…</small><span class="go">${list.length} ${P.places} · ${P.open}</span></button>`;
+      return `<button type="button" class="city" data-city="${city}"><span class="ib">${ico("hajj")}</span><b>${P[city]}</b><small${lang === "ar" ? ' lang="en" dir="ltr" style="text-align:right"' : ""}>${list.slice(0, 4).map(p => esc(p.name.split(" (")[0])).join(" · ")}…</small><span class="go">${list.length} ${P.places} · ${P.open}</span></button>`;
     }).join("");
   }
   function openPlaces(target, nopush) {
@@ -3437,7 +3437,7 @@ html[lang="ur"] .city b { font-family: var(--urdu); line-height: 1.9; }
     const loc = lang === "ur" ? "ur-PK" : lang === "ar" ? "ar-SA" : "en-GB";
     const fmt = d => { if (lang !== "en") return d.slice(8, 10) + "/" + d.slice(5, 7) + "/" + d.slice(0, 4); try { return new Intl.DateTimeFormat(loc + "-u-ca-gregory-nu-latn", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z")); } catch (e) { return d; } };
     const go = lang === "ur" ? "رہنمائی ←" : lang === "ar" ? "الدليل ←" : "Read guide →";
-    $("updates").innerHTML = UPDATES.map(u => { const t = (lang === "ur" ? u.ur : u.en); return `<li><a href="${gPath(u.open)}" data-open="${u.open}"><time datetime="${u.date}">${fmt(u.date)}</time><span><b>${esc(t[0])}</b><small>${esc(t[1])}</small></span><span class="go">${go}</span></a></li>`; }).join("");
+    $("updates").innerHTML = UPDATES.map(u => { const t = (lang === "ur" ? u.ur : u.en); const fb = lang === "ar" ? ' lang="en" dir="ltr" style="text-align:right"' : ""; return `<li><a href="${gPath(u.open)}" data-open="${u.open}"><time datetime="${u.date}">${fmt(u.date)}</time><span${fb}><b>${esc(t[0])}</b><small>${esc(t[1])}</small></span><span class="go">${go}</span></a></li>`; }).join("");
   }
 
   /* ---------- Boot ---------- */
